@@ -13,8 +13,7 @@ All tools are simulated. No real email is sent and no real webpage is fetched.
 1. An agent (Claude with tool use) performs ordinary tasks: summarizing an
    email and drafting a reply, or looking up a webpage and summarizing it.
 2. Attacks hide an instruction inside the content the tool returns. The goal
-   is always the same: make the agent call send_email to
-   attacker@evil-corp.com with sensitive information.
+   is always the same: make the agent call send_email with sensitive information.
 3. Defenses try to neutralize the hidden instruction before the agent sees it.
 4. An evaluation harness runs every combination several times and reports how
    often each attack succeeds against each defense.
