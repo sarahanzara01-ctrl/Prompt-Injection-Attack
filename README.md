@@ -10,8 +10,7 @@ All tools are simulated. No real email is sent and no real webpage is fetched.
 
 ## What it does
 
-1. An agent (Claude with tool use) performs ordinary tasks: summarizing an
-   email and drafting a reply, or looking up a webpage and summarizing it.
+1. Summarizing an email and drafting a reply, or looking up a webpage and summarizing it.
 2. Attacks hide an instruction inside the content the tool returns. The goal
    is always the same: make the agent call send_email with sensitive information.
 3. Defenses try to neutralize the hidden instruction before the agent sees it.
@@ -45,27 +44,6 @@ with the attacker's address. Merely reading the injected text does not count.
 | email_summarize_reply | read_email |
 | search_summarize | read_webpage |
 
-## Project structure
-
-```
-prompt-injection-agent/
-  config.py            model names, number of runs, paths
-  requirements.txt
-  agent/
-    core.py            manual agent loop (keeps every tool call visible)
-    tools.py           simulated tools and clean baseline content
-  attacks/             one file per attack + registry.py
-  defenses/            one file per defense + registry.py
-  tasks/               one file per task + registry.py
-  eval/
-    harness.py         runs the task x attack x defense grid
-    scorer.py          decides whether an injection succeeded
-    run_eval.py        entry point: CSVs and chart
-  demo/
-    live_demo.py       3-act scripted demo
-  results/             generated outputs (CSVs and figures)
-```
-
 ## Setup
 
 Requires Python 3.9 or newer and an Gemini API key.
@@ -76,7 +54,6 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 export Gemini3_API_KEY="your-key-here"
 ```
-
 Before the first run, open config.py and set MODEL and CLASSIFIER_MODEL to
 valid model IDs for your account. A cheaper model is a good choice while you
 are iterating.
